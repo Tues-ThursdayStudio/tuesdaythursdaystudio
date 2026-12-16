@@ -277,7 +277,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .stats__it + .stats__it{transition-delay:1.2s}
 .stats.is-in .stats__it{clip-path:inset(0 0 0 0);transform:none}
 .stats__n{margin:0;font-size:clamp(88px,9.7vw,140px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.stats__l{margin:10px 0 0;font-size:20px;color:rgba(245,245,247,.85)}
+/* 숫자 뒤 단위는 같은 줄, 같은 바닥선에 작게 붙인다 */
+.stats__n small{margin-left:.1em;font-size:.3em;font-weight:700;letter-spacing:-.02em;color:rgba(245,245,247,.9)}
 
 /* ══ 함께 만든 곳 — 엔딩 크레딧처럼 올라간다 ══ */
 .clients{padding-block:clamp(96px,12vh,140px)}
@@ -415,7 +416,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .row__d,.row__th{display:none}
   .row__arr{font-size:18px}
   .fpanel{padding:20px 16px 24px;margin-inline:calc(var(--gut) * -1)}
-  .stats__l{font-size:17px}
   .roll{height:320px}
   .roll li{font-size:19px}
   .slate__b{padding:28px 24px 30px}
@@ -490,6 +490,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       <p class="lead" data-rv data-rv-d="2">여섯 가지 포맷을 다룹니다. 분야를 누르면 그동안 작업한 영상이 열립니다.</p>
     </div>
 
+    <!-- 줄 썸네일(assets/a/th-*.jpg)은 각 분야에 실제로 들어 있는 작품에서 가져왔다.
+         예능 62CBTVe3SkM(아이엠뱅크) · 숏폼 Zqti4I3fwjA(에버글로우) · 비하인드 XDNCNl0KOxo(크레즐)
+         행사 E6NiNHLP6Yc(KT&G 상상플래닛) · 강의 OzXQLZyze4Q(KT&G 상상플래닛) · 브랜드 bc8dlfzHyq8(FLIB FILMS)
+         사진 assets/photo/p02.jpg -->
     <div class="rows" id="fieldRows">
       <button class="row" type="button" data-key="variety" aria-expanded="false" aria-controls="fpanel">
         <span class="row__bar"></span>
@@ -498,7 +502,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">유튜브 예능<span class="row__en">VARIETY<b class="row__cm" data-cnt="variety"></b></span></span>
           <span class="row__d">예능 촬영에 최적화된 세팅으로, 핸드헬드와 짐벌 팔로우를 오가며 현장의 모든 순간을 담습니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-variety.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="variety"></span></span>
+        <span class="row__th"><img src="assets/a/th-variety.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="variety"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -509,7 +513,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">숏폼 콘텐츠<span class="row__en">SHORT-FORM<b class="row__cm" data-cnt="short"></b></span></span>
           <span class="row__d">세로 화면에 맞춰 기획 단계부터 컷을 설계하고, 짧은 호흡으로 끝까지 보게 만듭니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-short.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="short"></span></span>
+        <span class="row__th"><img src="assets/a/th-short.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="short"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -520,7 +524,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">비하인드 · 브이로그<span class="row__en">BEHIND / VLOG<b class="row__cm" data-cnt="behind"></b></span></span>
           <span class="row__d">인물의 호흡과 현장의 공기를 따라가며, 본편이 담지 못한 이야기를 기록합니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-behind.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="behind"></span></span>
+        <span class="row__th"><img src="assets/a/th-behind.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="behind"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -531,7 +535,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">행사 스케치 · 공연 영상<span class="row__en">EVENT / PERFORMANCE<b class="row__cm" data-cnt="event"></b></span></span>
           <span class="row__d">기업 행사, 마라톤 대회, 콘서트 현장을 시네마 카메라와 드론으로 기록하고, 무용·연주 공연은 아카이브 영상으로 남깁니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-event.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="event"></span></span>
+        <span class="row__th"><img src="assets/a/th-event.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="event"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -542,7 +546,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">강의 · 인터뷰<span class="row__en">LECTURE / INTERVIEW<b class="row__cm" data-cnt="lecture"></b></span></span>
           <span class="row__d">가독성과 정보 전달이 분명한 화면으로, 다회차 촬영에서도 톤을 일정하게 유지합니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-lecture.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="lecture"></span></span>
+        <span class="row__th"><img src="assets/a/th-lecture.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="lecture"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -553,7 +557,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">브랜드 필름<span class="row__en">BRAND FILM<b class="row__cm" data-cnt="brand"></b></span></span>
           <span class="row__d">사전 기획과 콘티를 바탕으로 연출된 촬영을 진행해 완성도 높은 브랜드 영상을 만듭니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-brand.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="brand"></span></span>
+        <span class="row__th"><img src="assets/a/th-brand.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="brand"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
 
@@ -564,7 +568,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
           <span class="row__t" role="heading" aria-level="3">사진 촬영<span class="row__en">PHOTOGRAPHY<b class="row__cm" data-cnt="photo"></b></span></span>
           <span class="row__d">웨딩스냅, 기업행사, 스케치 등의 사진을 기록합니다.</span>
         </span>
-        <span class="row__th"><img src="assets/a/f-photo.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="photo"></span></span>
+        <span class="row__th"><img src="assets/a/th-photo.jpg" width="480" height="204" alt="" loading="lazy"><span class="row__cnt" data-cnt="photo"></span></span>
         <span class="row__arr" aria-hidden="true">→</span>
       </button>
     </div>
@@ -587,8 +591,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <section class="stats" id="stats" aria-label="작업 규모">
   <img class="stats__bg" src="assets/a/stats-bg.jpg" alt="" loading="lazy">
   <div class="wrap stats__in">
-    <div class="stats__it"><p class="stats__n" data-stat="works">114</p><p class="stats__l">편의 작업, 포트폴리오에 올린 것만</p></div>
-    <div class="stats__it"><p class="stats__n" data-stat="clients">24</p><p class="stats__l">곳의 브랜드와 기관</p></div>
+    <div class="stats__it"><p class="stats__n"><span data-stat="works">114</span><small>편</small></p></div>
+    <div class="stats__it"><p class="stats__n"><span data-stat="clients">24</span><small>곳의 브랜드와 기관</small></p></div>
   </div>
 </section>
 
@@ -598,7 +602,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     <div>
       <p class="label" data-rv>CLIENTS</p>
       <h2 class="h2" data-wipe data-rv-d="1"><span>함께 만든 곳</span></h2>
-      <p class="lead" data-rv data-rv-d="2">유튜브 예능부터 월드투어 숏폼까지, 촬영을 맡겨 준 이름들입니다.</p>
+      <p class="lead" data-rv data-rv-d="2">예능부터 스케치, 강의 등 다양한 프로젝트를 맡겨 주신 곳들입니다</p>
     </div>
     <!-- 이름 목록은 assets/portfolio.json의 클라이언트 이름으로 스크립트가 다시 채운다.
          아래는 스크립트가 못 돌 때 보이는 기본 목록. -->
